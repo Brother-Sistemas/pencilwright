@@ -11,7 +11,7 @@ const out = path.join(root, '_site'), demo = path.join(out, 'demo');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(demo, { recursive: true });
 for (const file of ['index.html', 'page.js', 'og.png']) if (fs.existsSync(path.join(root, 'site', file))) fs.copyFileSync(path.join(root, 'site', file), path.join(out, file));
-for (const file of ['logo.svg', 'icon.svg']) fs.copyFileSync(path.join(root, 'docs', 'assets', file), path.join(out, file));
+for (const file of ['logo.svg', 'favicon.svg']) fs.copyFileSync(path.join(root, 'docs', 'assets', file), path.join(out, file));
 fs.copyFileSync(path.join(root, 'site', 'demo.js'), path.join(demo, 'demo.js'));
 for (const file of ['app.js', 'boards.js', 'geom.js', 'views.js']) fs.copyFileSync(path.join(root, 'public', file), path.join(demo, file));
 
