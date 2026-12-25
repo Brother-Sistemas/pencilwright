@@ -13,7 +13,7 @@ You pick up the pieces and move them.
 [![npm](https://img.shields.io/npm/v/pencilwright?color=f6bd1b)](https://www.npmjs.com/package/pencilwright)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f6bd1b)](LICENSE)
 
-[Live demo](https://brother-sistemas.github.io/pencilwright/) · [Install](#install) · [Drawing language](#drawing-language) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[Live demo](https://brother-sistemas.github.io/pencilwright/) · [Install](#install) · [Drawing language](#drawing-language) · [Skills](#skills) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 <img src="docs/assets/demo.gif" alt="Pencilwright drawing an AI support bot, a passkey login, a mind map of a mission to Mars and a pizza delivery, each in a different theme" width="860">
 
@@ -152,6 +152,17 @@ colors: graphite red blue green orange purple gray brown teal or #hex
 
 The [gallery](gallery/) has one example of each diagram type, all about the same online shop: C4, UML, ER, deployment,
 sequence, BPMN, event storming, context map, mind map, wireframe, journey, Gantt, gitflow and CI/CD.
+
+## Skills
+
+Skills teach your agent how to draw for a specific job: mapping an architecture, tracing a request, sketching a screen,
+organizing ideas. Start with [pencilwright-skills](https://github.com/Brother-Sistemas/pencilwright-skills):
+
+```sh
+npx skills add Brother-Sistemas/pencilwright-skills
+```
+
+Then ask *“Create a drawing skill for the way I work”* and make your own.
 
 ## Command line
 
