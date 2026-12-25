@@ -78,7 +78,7 @@
     <h1>Your agent draws while you talk</h1>
     <p class="lead">Pencilwright is a local whiteboard for AI coding agents. Ask how a system works and watch the architecture get sketched in pencil. Then pick up the pieces and move them.</p>
     <div class="get">
-      <code id="command">claude mcp add --scope user pencilwright -- npx -y github:Brother-Sistemas/pencilwright mcp</code>
+      <code id="command">claude mcp add --scope user pencilwright -- npx -y pencilwright mcp</code>
       <button type="button" id="copy">Copy</button>
     </div>
     <p class="small">For Claude Code. <a href="#install">Codex and other agents</a> work too. Free and open source.</p>
@@ -137,11 +137,11 @@ say "The API answers before the email goes out"</code></pre>
   <section class="wrap" id="install">
     <h2>Install</h2>
     <ul class="steps">
-      <li><p>Claude Code</p><pre><code>claude mcp add --scope user pencilwright -- npx -y github:Brother-Sistemas/pencilwright mcp</code></pre></li>
-      <li><p>Codex</p><pre><code>codex mcp add pencilwright -- npx -y github:Brother-Sistemas/pencilwright mcp</code></pre></li>
+      <li><p>Claude Code</p><pre><code>claude mcp add --scope user pencilwright -- npx -y pencilwright mcp</code></pre></li>
+      <li><p>Codex</p><pre><code>codex mcp add pencilwright -- npx -y pencilwright mcp</code></pre></li>
       <li><p>Any other agent that runs MCP servers over stdio</p><pre><code>{
   "mcpServers": {
-    "pencilwright": { "command": "npx", "args": ["-y", "github:Brother-Sistemas/pencilwright", "mcp"] }
+    "pencilwright": { "command": "npx", "args": ["-y", "pencilwright", "mcp"] }
   }
 }</code></pre></li>
     </ul>

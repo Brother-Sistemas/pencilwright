@@ -2,7 +2,7 @@
 
 Notable changes, following [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-25
 
 First public release. The project was previously an internal tool called Lousa ao Vivo.
 

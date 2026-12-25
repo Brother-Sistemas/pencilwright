@@ -8,6 +8,7 @@ A local whiteboard where Claude Code, Codex and other MCP agents sketch software
 You pick up the pieces and move them.
 
 [![CI](https://github.com/Brother-Sistemas/pencilwright/actions/workflows/ci.yml/badge.svg)](https://github.com/Brother-Sistemas/pencilwright/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/pencilwright?color=f6bd1b)](https://www.npmjs.com/package/pencilwright)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f6bd1b)](LICENSE)
 
 [Install](#install) · [Drawing language](#drawing-language) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
@@ -33,13 +34,13 @@ You need Node 20 or newer.
 **Claude Code**
 
 ```sh
-claude mcp add --scope user pencilwright -- npx -y github:Brother-Sistemas/pencilwright mcp
+claude mcp add --scope user pencilwright -- npx -y pencilwright mcp
 ```
 
 **Codex**
 
 ```sh
-codex mcp add pencilwright -- npx -y github:Brother-Sistemas/pencilwright mcp
+codex mcp add pencilwright -- npx -y pencilwright mcp
 ```
 
 **Any other agent that runs MCP servers over stdio**
@@ -47,7 +48,7 @@ codex mcp add pencilwright -- npx -y github:Brother-Sistemas/pencilwright mcp
 ```json
 {
   "mcpServers": {
-    "pencilwright": { "command": "npx", "args": ["-y", "github:Brother-Sistemas/pencilwright", "mcp"] }
+    "pencilwright": { "command": "npx", "args": ["-y", "pencilwright", "mcp"] }
   }
 }
 ```
@@ -153,10 +154,10 @@ sequence, BPMN, event storming, context map, mind map, wireframe, journey, Gantt
 ## Command line
 
 ```sh
-npx github:Brother-Sistemas/pencilwright serve                         # board at http://localhost:4317
-npx github:Brother-Sistemas/pencilwright 'add lb lb "Load balancer"'   # send commands
-npx github:Brother-Sistemas/pencilwright --scene                       # read the board
-npx github:Brother-Sistemas/pencilwright --session lesson --url        # address of a named board
+npx pencilwright serve                         # board at http://localhost:4317
+npx pencilwright 'add lb lb "Load balancer"'   # send commands
+npx pencilwright --scene                       # read the board
+npx pencilwright --session lesson --url        # address of a named board
 ```
 
 Each conversation gets its own board. To share one on purpose, use the same `session` name in every call.
