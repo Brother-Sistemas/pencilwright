@@ -136,7 +136,7 @@ process.stdin.on('data', async d => {
     try {
       if (method === 'initialize') {
         client = params?.clientInfo?.name || '';
-        send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'pencilwright', version: '2.0.0' }, instructions: 'Use scene before draw. Omit session to keep this conversation on its own board. If the user picks another one, repeat its name on every call.' } });
+        send({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'pencilwright', version: '2.0.1' }, instructions: 'Use scene before draw. Omit session to keep this conversation on its own board. If the user picks another one, repeat its name on every call.' } });
       }
       else if (method === 'tools/list') send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
       else if (method === 'tools/call') {

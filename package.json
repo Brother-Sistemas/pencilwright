@@ -1,6 +1,7 @@
 {
   "name": "pencilwright",
-  "version": "2.0.0",
+  "version": "2.0.1",
+  "mcpName": "io.github.Brother-Sistemas/pencilwright",
   "description": "A live pencil whiteboard where AI agents draw software architecture while you talk, over MCP",
   "keywords": ["mcp", "mcp-server", "whiteboard", "diagrams", "architecture", "c4-model", "uml", "claude", "codex", "diagram-as-code"],
   "homepage": "https://brother-sistemas.github.io/pencilwright/",

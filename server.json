@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Brother-Sistemas/pencilwright",
+  "title": "Pencilwright",
+  "description": "A live pencil whiteboard where AI agents draw software architecture while you talk",
+  "repository": { "url": "https://github.com/Brother-Sistemas/pencilwright", "source": "github" },
+  "websiteUrl": "https://brother-sistemas.github.io/pencilwright/",
+  "version": "2.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "pencilwright",
+      "version": "2.0.1",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }]
+    }
+  ]
+}

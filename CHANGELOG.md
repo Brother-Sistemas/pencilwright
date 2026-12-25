@@ -2,6 +2,12 @@
 
 Notable changes, following [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [2.0.1] - Unreleased
+
+### Added
+- Listing data for the official MCP registry.
+- Icon for the board tab.
+
 ## [2.0.0] - 2026-12-25
 
 First public release. The project was previously an internal tool called Lousa ao Vivo.
