@@ -5,7 +5,7 @@
 <title>Pencilwright: your AI agent draws while you talk</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A free, local whiteboard where Claude Code, Codex and other MCP agents draw software architecture live, in pencil, while you talk. Zero dependencies.">
-<meta name="theme-color" content="#f6bd1b">
+<meta name="theme-color" content="#26282e">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://brother-sistemas.github.io/pencilwright/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -26,8 +26,11 @@
   :focus-visible { outline:3px solid var(--ferrule); outline-offset:3px; }
   .wrap { width:min(1240px,100% - 3rem); margin-inline:auto; }
   .hero { background:var(--lacquer); padding-bottom:clamp(9rem,22vw,17rem); }
-  .top { display:flex; align-items:center; gap:1.75rem; padding-block:1.25rem; }
-  .top strong { display:flex; align-items:center; gap:.7rem; margin-right:auto; font-size:1.35rem; }
+  .bar { background:var(--graphite); color:#fff; }
+  .bar :focus-visible { outline-color:var(--lacquer); }
+  .top { display:flex; align-items:center; gap:1.75rem; padding-block:.9rem; }
+  .top img { width:auto; height:clamp(3.6rem,7vw,6rem); }
+  .top strong { display:flex; align-items:center; gap:clamp(.6rem,1.4vw,1.1rem); margin-right:auto; font-size:clamp(1.25rem,2.6vw,2rem); letter-spacing:-.02em; }
   h1 { margin:clamp(2rem,6vw,4.5rem) 0 0; max-width:17ch; font-size:clamp(2.9rem,8.2vw,6.9rem); line-height:.95; letter-spacing:-.035em; font-weight:700; }
   .lead { max-width:35rem; margin:1.5rem 0 0; font-size:clamp(1.15rem,1.8vw,1.35rem); line-height:1.5; }
   .get { display:flex; flex-wrap:wrap; align-items:stretch; margin-top:2rem; max-width:52rem; background:var(--graphite); color:#fff; }
@@ -70,12 +73,14 @@
 </head>
 <body>
 <header class="hero">
-  <div class="wrap">
-    <nav class="top" aria-label="Main">
-      <strong><img src="logo.svg" alt="" width="52" height="48">Pencilwright</strong>
+  <div class="bar">
+    <nav class="wrap top" aria-label="Main">
+      <strong><img src="logo.svg" alt="" width="103" height="96">Pencilwright</strong>
       <a href="#install">Install</a>
       <a href="https://github.com/Brother-Sistemas/pencilwright">GitHub</a>
     </nav>
+  </div>
+  <div class="wrap">
     <h1>Your agent draws while you talk</h1>
     <p class="lead">Pencilwright is a local whiteboard for AI coding agents. Ask how a system works and watch the architecture get sketched in pencil. Then pick up the pieces and move them.</p>
     <div class="get">
