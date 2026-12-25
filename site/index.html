@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A free, local whiteboard where Claude Code, Codex and other MCP agents draw software architecture live, in pencil, while you talk. Zero dependencies.">
 <meta name="theme-color" content="#26282e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://brother-sistemas.github.io/pencilwright/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -42,6 +42,12 @@
   .board { margin-top:calc(-1 * clamp(7.5rem,20vw,15rem)); }
   .board iframe { display:block; width:100%; height:min(720px,78vh); min-height:480px; border:3px solid var(--graphite); background:#fff; }
   .board p { margin:.8rem 0 0; color:var(--lead); font-size:1rem; }
+  .film-head { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:1.25rem 2rem; margin-bottom:1.75rem; }
+  .langs { display:flex; border:3px solid var(--graphite); }
+  .langs[hidden] { display:none; }
+  .langs button { border:0; padding:.6rem 1.2rem; min-height:2.75rem; background:var(--paper); color:var(--graphite); font:600 1rem var(--draft); cursor:pointer; }
+  .langs button[aria-pressed="true"] { background:var(--lacquer); }
+  .film video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:3px solid var(--graphite); background:var(--graphite); }
   section { margin-top:clamp(5rem,10vw,8.5rem); }
   h2 { margin:0; max-width:18ch; font-size:clamp(2rem,4.4vw,3.4rem); line-height:1.05; letter-spacing:-.025em; font-weight:700; }
   .talk { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:2rem clamp(2rem,6vw,5rem); margin-top:2.5rem; align-items:start; }
@@ -95,6 +101,19 @@
     <iframe src="demo/index.html" title="Live demo of the Pencilwright board"></iframe>
     <p>This is the real board, replaying a recorded drawing. Drag a shape, change the theme or open another of the 25 diagrams. Zoom with the buttons on the left.</p>
   </div>
+
+  <section class="wrap film" id="video">
+    <div class="film-head">
+      <h2>See it in 55 seconds</h2>
+      <div class="langs" role="group" aria-label="Video language" hidden>
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="pt" lang="pt-BR" aria-pressed="false">Português</button>
+      </div>
+    </div>
+    <video id="film" controls playsinline preload="none" width="1600" height="900" poster="video/poster-en.jpg" src="video/pencilwright-en.mp4" aria-label="Pencilwright demo video">
+      <track kind="captions" srclang="en" label="English" src="video/captions-en.vtt">
+    </video>
+  </section>
 
   <section class="wrap">
     <h2>You say it, it draws it</h2>
