@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.svg" alt="Pencilwright logo: a woodpecker whose beak is a sharpened pencil" width="170">
+
 # Pencilwright
 
 **Your AI agent draws while you talk.**
