@@ -15,6 +15,8 @@ for (const file of ['logo.svg', 'favicon.svg']) fs.copyFileSync(path.join(root, 
 fs.copyFileSync(path.join(root, 'site', 'demo.js'), path.join(demo, 'demo.js'));
 for (const file of ['app.js', 'boards.js', 'geom.js', 'views.js']) fs.copyFileSync(path.join(root, 'public', file), path.join(demo, file));
 
+fs.writeFileSync(path.join(demo, 'layout.js'), fs.readFileSync(path.join(root, 'layout.mjs'), 'utf8').replace('./public/geom.js', './geom.js'));
+
 const page = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
 const tag = '<script type="module" src="/app.js"></script>';
 if (!page.includes(tag)) throw new Error('public/index.html changed: update site/build.mjs');
