@@ -34,6 +34,7 @@
   .get code { flex:1 1 20rem; padding:1rem 1.2rem; font:.95rem/1.5 var(--code); overflow-wrap:anywhere; }
   .get button { flex:none; min-width:7rem; border:0; padding:.9rem 1.3rem; background:var(--eraser); color:var(--graphite); font:600 1rem var(--draft); cursor:pointer; }
   .get button:hover { background:#f7bab4; }
+  @media (max-width:32rem) { .get button { flex:1 0 100%; } }
   .small { margin:.75rem 0 0; font-size:1rem; }
   .board { margin-top:calc(-1 * clamp(7.5rem,20vw,15rem)); }
   .board iframe { display:block; width:100%; height:min(720px,78vh); min-height:480px; border:3px solid var(--graphite); background:#fff; }
