@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pencilwright</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --paper:#f6f1e4; --panel:#fffcf4; --ink:#302e29; --muted:#6b6459; --accent:#b06b17;
+    --mark:#ffd15f; --rule:#50422628; --hover:#5e441210; --danger:#b4382b;
+    --hand:"Segoe Print","Ink Free","Bradley Hand","Comic Sans MS",cursive;
+    --shadow:0 2px 4px #21190808,0 6px 20px #2119080b;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--paper); color:var(--ink); font:14px/1.45 "Segoe UI",system-ui,sans-serif; }
+  canvas { display:block; width:100vw; height:100vh; cursor:default; touch-action:none; }
+  .penOn canvas { cursor:crosshair !important; }
+  canvas.resize { cursor:nwse-resize; } canvas.press { cursor:pointer; } canvas.grab { cursor:grab; } canvas.grabbing { cursor:grabbing; }
+  button,summary { font:inherit; border:0; background:transparent; color:inherit; cursor:pointer; border-radius:8px; }
+  button:hover,summary:hover,a:hover { background:var(--hover); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  svg { width:19px; height:19px; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; fill:none; flex:none; }
+  #bar { position:fixed; top:14px; left:16px; right:16px; display:flex; gap:12px; align-items:center; user-select:none; z-index:3; pointer-events:none; }
+  #bar > * { pointer-events:auto; }
+  details { position:relative; flex:none; }
+  summary { display:flex; align-items:center; gap:9px; padding:0 12px; height:41px; font-weight:600; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); margin:0 2px 0 3px; }
+  #bar summary,.menu,#tools,#tips,#shortcuts { background:var(--panel); border:1px solid var(--rule); border-radius:13px; box-shadow:var(--shadow); }
+  #bar summary:hover, #bar details[open] summary { border-color:var(--accent); }
+  #boardTitle { max-width:min(210px,30vw); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  #dot { width:7px; height:7px; border-radius:50%; background:#eb6860; }
+  #dot.on { background:#42aa74; }
+  .menu { position:absolute; top:49px; padding:9px; max-height:calc(100dvh - 86px); overflow:auto; }
+  .menu strong { display:block; padding:7px 10px; color:var(--muted); font-size:11px; letter-spacing:1.3px; text-transform:uppercase; }
+  #boardMenu { left:0; width:min(300px,90vw); }
+  #boardList { max-height:40vh; overflow:auto; border-bottom:1px solid var(--rule); padding-bottom:6px; margin-bottom:6px; }
+  #boardList a,.menu button { display:flex; align-items:center; gap:9px; text-align:left; color:inherit; text-decoration:none; padding:8px 10px; border-radius:8px; width:100%; overflow-wrap:anywhere; }
+  #boardList a[aria-current],.menu [aria-pressed=true] { background:var(--hover); font-weight:600; }
+  #boardList small { margin-left:auto; color:var(--muted); }
+  #boardStatus { overflow-wrap:anywhere; }
+  /* View bar: tabs without a scrollbar; arrows and faded edges only when they overflow */
+  #viewsWrap { position:relative; display:flex; align-items:center; gap:2px; min-width:0; flex:0 1 auto; }
+  #viewsWrap[hidden] { display:none; }
+  #views { display:flex; align-items:center; overflow-x:auto; min-width:0; white-space:nowrap; padding:3px 2px 5px; scrollbar-width:none;
+    scroll-snap-type:x proximity; scroll-padding-inline:28px; overscroll-behavior-x:contain; }
+  #views::-webkit-scrollbar { display:none; }
+  #viewsWrap.l #views { -webkit-mask-image:linear-gradient(90deg,transparent,#000 36px); mask-image:linear-gradient(90deg,transparent,#000 36px); }
+  #viewsWrap.r #views { -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); }
+  #viewsWrap.l.r #views { -webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent); mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent); }
+  #views button { position:relative; display:inline-flex; align-items:baseline; gap:5px; color:var(--muted); font-size:13px; padding:8px 11px; scroll-snap-align:start; transition:color .15s; }
+  #views button:hover { color:var(--ink); }
+  #views button::first-letter, #viewsList [role=option]::first-letter { text-transform:uppercase; }
+  .vnum { font-variant-numeric:tabular-nums; font-size:11px; opacity:.6; }
+  #views button.on { color:var(--ink); font-weight:650; }
+  #views button.on .vnum { opacity:.85; }
+  #views button.on::after { content:""; position:absolute; bottom:2px; left:10%; right:10%; height:4px; background:var(--mark); border-radius:14px 4px 10px 5px; transform:rotate(-1deg); }
+  .vstep { display:none; width:28px; height:28px; place-items:center; flex:none; color:var(--muted); background:var(--panel); border:1px solid var(--rule); border-radius:50%; box-shadow:var(--shadow); }
+  .vstep:hover { color:var(--ink); border-color:var(--accent); }
+  .vstep svg { width:14px; height:14px; stroke-width:2.2; }
+  #viewsWrap.over .vstep { display:grid; }
+  #viewsWrap:not(.l) #viewsPrev, #viewsWrap:not(.r) #viewsNext { visibility:hidden; }
+  #viewsWrap.folded :is(#views,.vstep) { display:none; }
+  #viewsAllText { max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #viewsAllText::first-letter { text-transform:uppercase; }
+  .sorting, .sorting * { cursor:grabbing !important; }
+  .lifted { opacity:.4; }
+  #views .dropBefore { box-shadow:-2px 0 var(--accent); } #views .dropAfter { box-shadow:2px 0 var(--accent); }
+  #viewsList .dropBefore { box-shadow:0 -2px var(--accent); } #viewsList .dropAfter { box-shadow:0 2px var(--accent); }
+  #viewsList .off { color:var(--muted); font-style:italic; }
+  .vact { display:flex; gap:2px; margin:-4px 0 -4px auto; align-self:center; opacity:.55; }
+  [aria-selected=true] > .vact { opacity:1; }
+  .menu .vact button { width:28px; height:28px; padding:0; display:grid; place-items:center; }
+  .vact svg { width:16px; height:16px; }
+  #viewsFold { font-size:12.5px; }
+  #tabMenu { position:fixed; inset:auto; margin:0; width:210px; padding:6px; color:inherit; }
+  #tabMenu button:disabled { opacity:.4; cursor:default; }
+  #tabMenu .danger { color:var(--danger); }
+  #viewsAll summary { height:32px; padding:0 10px; gap:6px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  #viewsAll summary:hover, #viewsAll[open] summary { color:var(--ink); }
+  #viewsCount { min-width:20px; height:18px; padding:0 5px; display:grid; place-items:center; border-radius:9px; background:var(--hover); font-size:11px; font-variant-numeric:tabular-nums; }
+  #viewsMenu { right:0; width:min(320px,92vw); padding:8px; display:flex; flex-direction:column; gap:6px; }
+  #viewsSearch { width:100%; font:inherit; color:inherit; background:var(--paper); border:1px solid var(--rule); border-radius:9px; padding:8px 10px 8px 32px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:9px 50%; background-size:16px; }
+  #viewsSearch:focus { outline:none; border-color:var(--accent); }
+  #viewsList { max-height:min(56vh,440px); overflow:auto; scrollbar-width:thin; }
+  #viewsList [role=option] { display:flex; align-items:baseline; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; }
+  #viewsList [role=option] .vnum { width:20px; text-align:right; flex:none; }
+  #viewsList [aria-selected=true] { background:var(--hover); }
+  #viewsList [aria-current=true] { font-weight:650; }
+  #viewsList [aria-current=true]::after { content:""; width:7px; height:7px; margin:auto 2px; border-radius:50%; background:var(--accent); flex:none; align-self:center; }
+  .vnone { margin:6px 10px; color:var(--muted); font-size:13px; }
+  .vhint { margin:0 4px; padding-top:6px; border-top:1px solid var(--rule); color:var(--muted); font-size:11.5px; }
+  kbd { font:11px/1 inherit; padding:2px 5px; margin:0 1px; border:1px solid var(--rule); border-bottom-width:2px; border-radius:4px; background:var(--panel); }
+  @media (prefers-reduced-motion: reduce) { #views { scroll-behavior:auto; } }
+  #themes { margin-left:auto; }
+  #themeMenu { right:0; width:min(250px,90vw); }
+  #themeMenu button[aria-pressed=true]::after { content:"✓"; margin-left:auto; color:var(--accent); }
+  .swatch { display:grid; place-items:center; width:44px; height:34px; border:1px solid #8886; border-radius:6px; font:600 16px var(--hand); color:#38332e; background:#f6f1e4 radial-gradient(#71644045 1px, transparent 1px) 0 0/7px 7px; }
+  [data-pick="chalk"] .swatch { background:#183d35; color:#fbf6da; }
+  [data-pick="blueprint"] .swatch { background-color:#13427a; color:white; background-image:linear-gradient(#ffffff30 1px,transparent 1px),linear-gradient(90deg,#ffffff30 1px,transparent 1px); font-family:Consolas,monospace; }
+  [data-pick="whiteboard"] .swatch { background:white; color:#1955b7; }
+  [data-pick="notebook"] .swatch { background:#fffdf8 linear-gradient(#92bce79c 1px, transparent 1px) 0 0/100% 8px; color:#234da1; }
+  [data-pick="orbital"] .swatch { background:radial-gradient(#10334a,#071521); color:#57f5ed; font-family:"Segoe UI",system-ui,sans-serif; text-shadow:0 0 7px #40e6df99; }
+  [data-pick="synthwave"] .swatch { background:linear-gradient(#451947,#1b1030); color:#ff88dc; font-family:Consolas,monospace; text-shadow:1px 1px #604dca; }
+  [data-pick="editorial"] .swatch { background:#faf7f1; color:#992e39; font-family:Georgia,serif; }
+  [data-theme="orbital"] #bar summary, [data-theme="orbital"] #tools { border-radius:6px; border-color:#57f5ed52; }
+  :is([data-theme="orbital"],[data-theme="synthwave"]) #views button.on::after { height:2px; transform:none; box-shadow:0 0 8px var(--mark); }
+  [data-pick="rain2049"] .swatch { background:linear-gradient(135deg,#16465b,#10131d 48%,#a74416); color:#ffbf77; font-family:Bahnschrift,"Segoe UI",sans-serif; }
+  [data-theme="rain2049"] :is(#bar summary,#tools,#tips,.menu) { border-radius:4px; border-color:#ffae604d; }
+  [data-theme="rain2049"] #bar summary { border-left:3px solid var(--mark); letter-spacing:.5px; }
+  [data-theme="rain2049"] #tools svg { color:var(--accent); }
+  #tools { position:fixed; left:16px; bottom:18px; display:flex; flex-direction:column; gap:2px; padding:5px; user-select:none; }
+  #tools button { width:36px; height:36px; display:grid; place-items:center; }
+  #tools button[hidden] { display:none; }
+  #tools button[aria-pressed=true] { background:var(--accent); color:var(--panel); }
+  #tools button[aria-pressed=true] svg { color:inherit; }
+  #detailLayer { position:fixed; inset:0; pointer-events:none; overflow:clip; }
+  #topicInput { position:fixed; height:40px; padding:0 14px; text-align:center; font:17px var(--hand); color:var(--ink); background:var(--panel);
+    border:2px solid var(--accent); border-radius:20px; box-shadow:var(--shadow); outline:none; z-index:2; }
+  #topicAdd { position:fixed; top:0; left:0; width:24px; height:24px; padding:0; display:grid; place-items:center; border-radius:50%;
+    background:var(--accent); color:var(--panel); box-shadow:var(--shadow); }
+  #topicAdd:hover { background:var(--ink); }
+  #topicAdd svg { width:15px; height:15px; stroke-width:2.6; }
+  #topicInput[hidden],#topicAdd[hidden] { display:none; }
+  .detailBadge { position:absolute; top:0; left:0; pointer-events:auto; display:grid; place-items:center;
+    width:26px; height:26px; border:1.5px solid var(--accent); border-radius:50%; padding:0;
+    background:var(--panel); color:var(--accent); box-shadow:var(--shadow); }
+  .detailBadge[hidden],#detailPath[hidden] { display:none; }
+  .detailBadge svg { width:17px; height:17px; stroke-width:2.4; }
+  .detailBadge:is(:hover,:focus-visible) { background:var(--accent); color:var(--panel); z-index:1; }
+  .detailBadge:is(:hover,:focus-visible)::before { content:attr(data-target); position:absolute; bottom:32px;
+    padding:5px 10px; background:var(--ink); color:var(--paper); border-radius:8px; font-size:13px; white-space:nowrap; }
+  #detailPath { position:fixed; top:68px; left:16px; display:flex; align-items:center; gap:3px;
+    max-width:calc(100vw - 380px); padding:3px; font-size:13px; color:var(--muted);
+    background:var(--panel); border:1px solid var(--rule); border-radius:12px; box-shadow:var(--shadow);
+    overflow:auto; scrollbar-width:thin; white-space:nowrap; }
+  #detailPath > * { padding:6px 8px; max-width:160px; overflow:hidden; text-overflow:ellipsis; flex:none; }
+  #detailPath button:first-child { position:sticky; left:0; background:var(--panel); color:var(--accent); display:grid; }
+  #detailPath strong { color:var(--ink); }
+  #detailDialog { width:min(360px,94vw); padding:20px; color:var(--ink); background:var(--panel); border:1px solid var(--rule); border-radius:16px; box-shadow:var(--shadow); }
+  #detailDialog::backdrop { background:#17141155; }
+  #detailDialog h2 { font-size:17px; margin:0; overflow-wrap:anywhere; }
+  #detailDialog label { display:block; margin:16px 0 6px; color:var(--muted); }
+  #detailDialog select { background:var(--paper); color:inherit; width:100%; font:inherit; border:1px solid var(--rule); padding:9px; border-radius:8px; }
+  #detailDialog footer { display:flex; justify-content:flex-end; margin-top:20px; gap:6px; }
+  #detailDialog button { padding:8px 14px; }
+  #detailDialog button[type=submit] { background:var(--ink); color:var(--paper); }
+  #tools button.danger:hover { color:var(--danger); }
+  #tools hr { width:24px; border:none; border-top:1px solid var(--rule); margin:3px auto; }
+  #shortcuts { position:fixed; left:72px; bottom:18px; padding:12px 16px; max-width:calc(100vw - 88px); line-height:1.9; z-index:4; }
+  #caption { position:fixed; bottom:19px; left:76px; right:76px; margin:auto; width:fit-content; max-width:min(880px,calc(100vw - 152px));
+    font:clamp(15px,1.55vw,22px)/1.45 var(--hand); text-align:center; padding:7px 14px; background:var(--paper);
+    pointer-events:none; opacity:0; transition:opacity .3s; white-space:pre-wrap; overflow-wrap:anywhere; }
+  #caption::after { content:""; position:absolute; bottom:0; left:3%; right:3%; height:5px; background:var(--mark); opacity:.75; transform:rotate(-.4deg); clip-path:polygon(0 25%,98% 0,100% 70%,1% 100%); }
+  #caption.show { opacity:1; }
+  #tips { position:fixed; right:16px; top:74px; width:322px; max-width:calc(100vw - 32px); display:none; overflow:hidden; }
+  #tips.show { display:block; }
+  #tipsToggle { display:flex; gap:9px; align-items:center; width:100%; padding:13px 16px; font-weight:600; }
+  #tipsToggle span { margin-left:auto; font-size:12px; color:var(--muted); }
+  #tipsToggle::after { content:"−"; font-size:16px; }
+  #tips.collapsed { width:auto; }
+  #tips.collapsed #tipsToggle::after { content:"+"; }
+  #tips.collapsed ol { display:none; }
+  #tips ol { max-height:calc(100dvh - 230px); overflow:auto; scrollbar-width:thin; margin:0; padding:0 16px; counter-reset:tip; }
+  #tips li { position:relative; padding:11px 0 11px 31px; font-size:13.5px; line-height:1.48; list-style:none; border-top:1px solid var(--rule); overflow-wrap:anywhere; }
+  #tips li::before { counter-increment:tip; content:counter(tip); position:absolute; left:0; top:12px; width:22px; height:22px; display:grid; place-items:center; border:1.5px solid var(--c); border-radius:55% 48% 53% 46%; font-size:12px; font-weight:650; }
+  #tips li.new { animation:pop 1.2s ease-out; }
+  @keyframes pop { from { background:var(--hover); } }
+  #empty { position:fixed; inset:0; display:grid; place-items:center; pointer-events:none; font:22px var(--hand); color:var(--muted); transition:opacity .4s; text-align:center; }
+  @media(max-width:850px) {
+    #bar { flex-wrap:wrap; gap:4px; top:8px; left:9px; right:9px; }
+    #viewsWrap { order:3; width:100%; }
+    #viewsWrap.over .vstep { display:none; }
+    #boardTitle { max-width:38vw; }
+    #tips { top:102px; right:10px; }
+    #detailPath { left:9px; top:101px; max-width:calc(100vw - 18px); }
+    #detailPath:not([hidden]) ~ #tips { top:150px; }
+    #caption { right:8px; left:62px; max-width:calc(100vw - 76px); }
+    #tools { left:8px; bottom:10px; }
+  }
+  @media(max-height:480px) {
+    #tools { flex-direction:row; bottom:6px; left:6px; }
+    #tools hr { display:none; }
+    #caption { bottom:60px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<input id="imageFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+<div id="detailLayer" role="group" aria-label="Component details"></div>
+<input id="topicInput" aria-label="Topic text" autocomplete="off" maxlength="300" hidden>
+<button id="topicAdd" aria-label="New branch" title="New branch (Tab)" hidden><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<div id="tabMenu" class="menu" popover aria-label="View options"></div>
+<nav id="detailPath" aria-label="View path" hidden></nav>
+<dialog id="detailDialog" aria-labelledby="detailTitle">
+  <form id="detailForm">
+    <h2 id="detailTitle"></h2>
+    <label for="detailSelect">Detail view</label>
+    <select id="detailSelect"></select>
+    <footer><button type="button" id="detailCancel">Cancel</button><button type="submit">Save</button></footer>
+  </form>
+</dialog>
+<header id="bar">
+  <details id="boards">
+    <summary aria-label="Switch board"><svg viewBox="0 0 24 24"><path fill="var(--mark)" d="M4 15 16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1z"/><path d="m4 15 5 5m5-15 5 5M3 21l2-2"/></svg><span id="boardTitle">Pencilwright</span><span id="dot" title="Server connection"></span></summary>
+    <div id="boardMenu" class="menu">
+      <strong>My boards</strong>
+      <nav id="boardList" aria-label="Local boards"></nav>
+      <button id="boardNew">＋ New board in another tab</button>
+      <button id="boardRename">Rename this board</button>
+      <button id="boardCopy">Copy local link</button>
+      <div id="boardStatus" role="status"></div>
+    </div>
+  </details>
+  <div id="viewsWrap" hidden>
+    <button id="viewsPrev" class="vstep" aria-label="Scroll views left" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <nav id="views" aria-label="Board views"></nav>
+    <button id="viewsNext" class="vstep" aria-label="Scroll views right" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <details id="viewsAll">
+      <summary aria-label="All views" title="All views (/)"><span id="viewsAllText">All</span> <span id="viewsCount"></span></summary>
+      <div id="viewsMenu" class="menu">
+        <input id="viewsSearch" type="search" placeholder="Search views" autocomplete="off" spellcheck="false"
+          role="combobox" aria-expanded="true" aria-controls="viewsList" aria-autocomplete="list" aria-label="Search views">
+        <div id="viewsList" role="listbox" aria-label="Views"></div>
+        <p class="vhint"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> open · <kbd>[</kbd><kbd>]</kbd> switch · drag to reorder</p>
+        <button id="viewsFold" type="button">Collapse the tab bar</button>
+      </div>
+    </details>
+  </div>
+  <details id="themes">
+    <summary aria-label="Choose theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c3 0 0-5 4-5h2c5 0 4-13-6-13Z"/><circle cx="7" cy="12" r=".8"/><circle cx="10" cy="8" r=".8"/><circle cx="15" cy="8" r=".8"/></svg>Theme</summary>
+    <div class="menu" id="themeMenu"><strong>Surface</strong>
+      <button data-pick="paper"><span class="swatch">Aa</span>Pencil on paper</button>
+      <button data-pick="rain2049"><span class="swatch">Aa</span>Rain 2049</button>
+      <button data-pick="chalk"><span class="swatch">Aa</span>Chalkboard</button>
+      <button data-pick="blueprint"><span class="swatch">Aa</span>Blueprint</button>
+      <button data-pick="whiteboard"><span class="swatch">Aa</span>Whiteboard</button>
+      <button data-pick="notebook"><span class="swatch">Aa</span>Ruled notebook</button>
+      <button data-pick="orbital"><span class="swatch">Aa</span>Orbital</button>
+      <button data-pick="synthwave"><span class="swatch">Aa</span>Synthwave</button>
+      <button data-pick="editorial"><span class="swatch">Aa</span>Editorial</button>
+    </div>
+  </details>
+</header>
+<div id="tools" role="group" aria-label="Tools">
+  <button id="zin" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+  <button id="zout" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+  <button id="fit" aria-label="Fit everything" title="Fit everything (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  <hr>
+  <button hidden id="addImage" aria-label="Add images" title="Add images (I), or paste and drop them on the board"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg></button>
+  <button hidden id="addMind" aria-label="New mind map" title="New mind map (M)"><svg viewBox="0 0 24 24"><rect x="8" y="9.5" width="8" height="5" rx="2.5"/><path d="M8 12C5 12 6 6 2.5 6M8 12c-3 0-2 6-5.5 6M16 12c3 0 2-6 5.5-6M16 12c3 0 2 6 5.5 6"/></svg></button>
+  <button hidden id="pen" aria-pressed="false" aria-label="Draw freehand" title="Draw freehand (P)"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></button>
+  <button hidden id="detailEdit" aria-label="Link a detail view" title="Link a detail view (L)"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button>
+  <button id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg></button>
+  <button id="png" aria-label="Save PNG" title="Save PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+  <button id="clear" aria-label="Clear view" title="Clear view" class="danger"><svg viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
+  <hr>
+  <button id="help" aria-label="Shortcuts" title="Shortcuts" popovertarget="shortcuts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg></button>
+</div>
+<div id="shortcuts" popover style="inset:auto auto 18px 72px; margin:0; color:inherit">Drag shapes to move them or the background to pan.<br>Use the wheel to zoom and F to fit.<br>Double-click to rename or create a note.<br>Select a shape and press L to link a view.<br>↗ opens the detail. Esc goes back.<br>Del deletes the selection. Ctrl+Z undoes.<br>[ and ] switch views. / searches views.<br>I adds images (or paste and drop the file). Pull the corner to resize.<br>M creates a mind map. Tab adds a branch, Enter adds a sibling, F2 renames. Space (or the button on the branch) folds and unfolds it.<br>P draws freehand, Esc leaves. The middle button pans the board.<br>Drag tabs to reorder. Right-click hides or deletes.</div>
+<div id="empty">Ask your AI agent to draw here.</div>
+<div id="caption"></div>
+<aside id="tips">
+  <button id="tipsToggle" aria-expanded="true" aria-controls="tiplist"><svg viewBox="0 0 24 24"><path d="m7 3 10 0-1 2v5l4 5H4l4-5V5zM12 15v6"/></svg>Tips and warnings<span id="tipCount"></span></button>
+  <ol id="tiplist"></ol>
+</aside>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

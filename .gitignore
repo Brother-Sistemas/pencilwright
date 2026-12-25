@@ -1,0 +1,9 @@
+scene.json
+scene.json.bak
+scene.json*.tmp
+node_modules/
+/sessions/
+
+_site/
+.claude/
+*.tgz

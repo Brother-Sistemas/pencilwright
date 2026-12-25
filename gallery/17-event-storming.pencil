@@ -1,0 +1,30 @@
+view 17-event-storming
+clear
+add actor who "Customer" at=40,120
+add box cmd1 "Place order" at=180,120 w=170 h=90 color=blue fill=blue
+add box agg1 "Order" at=380,120 w=170 h=90 color=brown fill=brown
+add box ev1 "Order placed" at=580,120 w=170 h=90 color=orange fill=orange
+add box pol "When order placed, reserve stock" at=780,120 w=170 h=90 color=purple fill=purple
+add box cmd2 "Reserve stock" at=980,120 w=170 h=90 color=blue fill=blue
+add box agg2 "Stock" at=1180,120 w=170 h=90 color=brown fill=brown
+add box ev2 "Stock reserved" at=1380,120 w=170 h=90 color=orange fill=orange
+add box rm "My orders" "read model" at=580,380 w=170 h=90 color=green fill=green
+add box hot "What if stock runs out between order and reservation?" at=880,380 w=200 h=100 color=red fill=red
+add box ext "Payment gateway" at=1180,380 w=170 h=90 color=gray fill=gray
+add box ev3 "Payment approved" at=1380,380 w=170 h=90 color=orange fill=orange
+link who -> cmd1
+link cmd1 -> agg1
+link agg1 -> ev1
+link ev1 -> pol
+link pol -> cmd2
+link cmd2 -> agg2
+link agg2 -> ev2
+link ev1 -> rm
+link ext -> ev3
+tip "Orange = event (past tense) · blue = command · brown = aggregate" color=orange
+tip "Purple = policy (when X, do Y) · green = read model · gray = external system" color=orange
+tip "The red note is a hotspot: a doubt or risk the room has to settle." color=red
+say "Event Storming"
+fit
+pause 400
+trace who -> cmd1 -> agg1 -> ev1 -> pol -> cmd2 -> agg2 -> ev2 color=orange

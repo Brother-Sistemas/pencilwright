@@ -1,0 +1,22 @@
+view 19-mind-map
+clear
+mind center "Online Shop" at=545,300
+mind catalog "Catalog" parent=center
+mind orders "Orders" parent=center
+mind payments "Payments" parent=center
+mind delivery "Delivery" parent=center
+mind search "search" parent=catalog
+mind reviews "reviews" parent=catalog
+mind cart "cart" parent=orders
+mind status "status" parent=orders
+mind paid "paid" parent=status
+mind shipped "shipped" parent=status
+mind wallet "wallet" parent=payments
+mind card "card" parent=payments
+mind rates "rates" parent=delivery
+mind tracking "tracking" parent=delivery
+tip "Mind map: starts from a central idea and branches out. Good for starting a conversation." color=green
+tip "Select a topic: Tab adds a branch inside it, Enter adds a sibling. The map arranges itself." color=blue
+tip "One color per branch makes it clear, from afar, which theme each leaf belongs to." color=orange
+say "Mind map"
+fit

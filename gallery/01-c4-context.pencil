@@ -1,0 +1,20 @@
+view 01-c4-context
+clear
+add actor customer "Customer" "buys on the site" at=100,160
+add actor agent "Support agent" "sorts out orders" at=100,460
+add service shop "Online Shop" detail=02-c4-containers "system in focus" at=420,280 w=240 h=120 color=blue fill=blue
+add box pay "Payment Gateway" "external system" at=860,100 w=220 color=gray fill=gray
+add box email "Email Service" "external system" at=860,300 w=220 color=gray fill=gray
+add box erp "ERP" "external system" at=860,500 w=220 color=gray fill=gray
+link customer -> shop "places orders"
+link agent -> shop "tracks and adjusts"
+link shop -> pay "charges the order"
+link shop -> email "sends confirmation"
+link shop -> erp "issues the invoice"
+tip "C4 level 1: the system is a single box. It shows who uses it and what it talks to." color=green
+tip "Blue is the system in focus; gray is what another team or company maintains." color=orange
+tip "Careful: technology (React, Postgres) does not belong here. That is level 2." color=red
+say "C4 · Context"
+fit
+pause 400
+trace customer -> shop -> pay color=blue

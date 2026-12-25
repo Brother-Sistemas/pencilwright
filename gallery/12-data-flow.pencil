@@ -1,0 +1,21 @@
+view 12-data-flow
+clear
+add box ext "Customer" "external entity" at=60,220 color=gray fill=gray
+add usecase p1 "1. Validate order" at=380,200 color=blue fill=blue
+add usecase p2 "2. Work out shipping" at=780,200 color=blue fill=blue
+add usecase p3 "3. Issue invoice" at=780,500 color=blue fill=blue
+add db d1 "D1 Products" at=415,480 color=teal fill=teal
+add db d2 "D2 Invoices" at=1160,495 color=teal fill=teal
+link ext -> p1 "order data"
+link d1 -> p1 "prices"
+link p1 -> p2 "valid order"
+link p2 -> p3 "total + shipping"
+link p3 -> d2 "invoice"
+link p3 -> ext "receipt" out=bottom in=bottom
+tip "DFD: an ellipse transforms data, a cylinder stores it, a box is someone outside." color=green
+tip "Each arrow is a named piece of data. A DFD shows what flows, not order or decisions." color=orange
+tip "Careful: a process with no arrow out is a black hole; with no arrow in, a miracle." color=red
+say "Data flow (DFD)"
+fit
+pause 400
+trace ext -> p1 -> p2 -> p3 -> d2 color=teal

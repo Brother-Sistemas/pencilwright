@@ -1,0 +1,42 @@
+view 24-gitflow
+clear
+add text lh "hotfix" at=0,-22 w=110 h=34 color=red
+add text lm "main" at=0,108 w=110 h=34 color=blue
+add text lr "release" at=0,238 w=110 h=34 color=purple
+add text ld "develop" at=0,368 w=110 h=34 color=orange
+add text lf "feature" at=0,498 w=110 h=34 color=green
+add circle m1 "v1.0" at=140,112 w=26 h=26 fill=solid color=blue
+add circle h1 "" at=440,-18 w=26 h=26 fill=solid color=red
+add circle m15 "v1.0.1" at=560,112 w=26 h=26 fill=solid color=blue
+add circle m2 "v1.1" at=980,112 w=26 h=26 fill=solid color=blue
+add circle d1 "" at=230,372 w=26 h=26 fill=solid color=orange
+add circle d2 "" at=520,372 w=26 h=26 fill=solid color=orange
+add circle d3 "" at=660,372 w=26 h=26 fill=solid color=orange
+add circle d4 "" at=1100,372 w=26 h=26 fill=solid color=orange
+add circle f1 "" at=320,502 w=26 h=26 fill=solid color=green
+add circle f2 "" at=420,502 w=26 h=26 fill=solid color=green
+add circle r1 "" at=780,242 w=26 h=26 fill=solid color=purple
+add circle r2 "" at=880,242 w=26 h=26 fill=solid color=purple
+link m1 -> m15 color=blue
+link m15 -> m2 color=blue
+link m1 -> h1 color=red
+link h1 -> m15 "fix" color=red
+link m15 -> d3 "back to develop" color=red dashed
+link m1 -> d1 color=orange
+link d1 -> d2 color=orange
+link d1 -> f1 color=green
+link f1 -> f2 color=green
+link f2 -> d2 "merge" color=green
+link d2 -> d3 color=orange
+link d3 -> r1 color=purple
+link r1 -> r2 color=purple
+link r2 -> m2 "tag" color=purple
+link r2 -> d4 color=purple
+link d3 -> d4 color=orange
+tip "Gitflow: each row is a branch; dots are commits; arrows going up or down are merges." color=green
+tip "The hotfix (red) leaves main and goes back to both main and develop." color=red
+tip "Careful: forgetting to merge the hotfix back into develop reopens the bug in the next release." color=orange
+say "Gitflow"
+fit
+pause 400
+trace m1 -> h1 -> m15 -> d3 color=red

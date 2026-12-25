@@ -1,0 +1,21 @@
+view 18-context-map
+clear
+add hexagon sales "Sales" "core" at=80,180 color=blue fill=blue
+add hexagon inventory "Inventory" "supporting" at=540,40 color=teal fill=teal
+add hexagon payments "Payments" "generic" at=540,400 color=gray fill=gray
+add hexagon shipping "Shipping" "supporting" at=1000,220 color=teal fill=teal
+add box legacy "Legacy ERP" at=1035,560 color=gray fill=hatch
+link sales -> inventory "U/D · customer-supplier"
+link sales -> payments "ACL" color=purple
+link inventory --> shipping "events" color=orange
+link payments --> shipping "events" color=orange
+link shipping -> legacy "conformist"
+tip "Context map (DDD): each hexagon is a bounded context; the label says how they relate." color=green
+tip "Blue is the core, worth investing in; teal is supporting; gray can be bought off the shelf." color=orange
+tip "ACL (purple) is the layer that translates the outside model so it does not pollute ours." color=green
+say "Context map"
+fit
+pause 400
+spotlight sales
+pause 1600
+spotlight off

@@ -1,0 +1,24 @@
+view 08-deployment
+clear
+add actor usr "User" at=60,300
+add cloud cdn "CDN" "static files" at=240,270 color=gray fill=gray
+add zone vpc "VPC · AWS us-east-1" at=520,60 w=880 h=600 color=gray fill=gray
+add zone k8s "Kubernetes cluster" at=560,140 w=440 h=470 color=blue fill=blue
+add lb ingress "Ingress" "TLS" at=600,200 color=blue
+add service pod1 "api · pod 1" at=600,440 color=blue fill=blue
+add service pod2 "api · pod 2" at=800,440 color=blue fill=blue
+add db rds "RDS Postgres" "managed" at=1160,170 color=teal fill=teal
+add cache redis "ElastiCache" "sessions" at=1140,440 color=teal fill=teal
+link usr -> cdn "HTTPS"
+link cdn -> ingress
+link ingress -> pod1
+link ingress -> pod2
+link pod2 -> redis
+link pod2 -> rds "SQL"
+tip "Deployment: where each piece runs (network, cluster, managed services)." color=green
+tip "Blue runs in our cluster; teal is a managed cloud service." color=orange
+tip "Risk: an RDS without a replica is a single point of failure. Mark what has no redundancy." color=red
+say "Deployment and infrastructure"
+fit
+pause 400
+trace usr -> cdn -> ingress -> pod2 -> rds color=blue

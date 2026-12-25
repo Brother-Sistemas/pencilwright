@@ -1,0 +1,21 @@
+view 14-timing
+clear
+line k1 420,70 420,500 dashed color=gray
+line k2 780,70 780,500 dashed color=gray
+line sla 1080,500 1080,60 "SLA 30 min" dashed color=red
+line ax 220,500 1220,500 "time" arrow
+line s1 220,220 420,220 420,160 780,160 780,100 1180,100 "Order" color=blue
+line s2 220,450 420,450 420,300 780,300 780,375 1180,375 "Payment" color=orange
+add text n1 "created" at=80,206 w=120 h=28 color=blue
+add text n2 "paid" at=80,146 w=120 h=28 color=blue
+add text n3 "shipped" at=80,86 w=120 h=28 color=blue
+add text n4 "pending" at=80,436 w=120 h=28 color=orange
+add text n5 "authorized" at=80,286 w=120 h=28 color=orange
+add text n6 "captured" at=80,361 w=120 h=28 color=orange
+add text t1 "t1 · approved" at=360,515 w=130 h=28
+add text t2 "t2 · dispatched" at=710,515 w=150 h=28
+tip "Timing: each line is an object; the step shows when its state changes." color=green
+tip "Vertical lines align the objects at the same instant: the order becomes paid at t1." color=orange
+tip "The red line is the deadline: shipping at t2 happened within the SLA." color=red
+say "Timing"
+fit

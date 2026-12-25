@@ -1,0 +1,14 @@
+view 07-er
+clear
+add class cus "CUSTOMER" at=80,120 fields="PK id;name;email UNIQUE" color=teal fill=teal
+add class ord "ORDER" at=480,120 fields="PK id;FK customer_id;status;created_at" color=teal fill=teal
+add class itm "ORDER_ITEM" at=880,120 fields="PK id;FK order_id;FK product_id;qty;price" color=orange fill=orange
+add class prd "PRODUCT" at=880,500 fields="PK id;name;price" color=teal fill=teal
+link cus -- ord "places" start=one end=zero-many
+link ord -- itm "contains" start=one end=one-many
+link prd -- itm "appears in" start=one end=zero-many
+tip "Crow's foot: a customer has zero or many orders; an order has one or many items." color=green
+tip "Orange: join table. It resolves the many-to-many between order and product." color=orange
+tip "Careful: ORDER_ITEM keeps the price paid. Reading it from PRODUCT changes old orders." color=red
+say "Entity-relationship"
+fit

@@ -1,0 +1,28 @@
+view 21-screen-flow
+clear
+add box home "Home" "screen" at=60,100 color=blue fill=blue
+add box search "Search" "screen" at=320,100 color=blue fill=blue
+add box product "Product" "screen" at=580,100 color=blue fill=blue
+add box cart "Cart" "screen" at=840,100 color=blue fill=blue
+add diamond signed "Signed in?" at=850,320 color=orange fill=orange
+add box checkout "Checkout" "screen" at=1140,325 color=blue fill=blue
+add box confirm "Confirmation" "screen" at=1420,325 color=green fill=green
+add box login "Login" "screen" at=840,560 color=gray fill=gray
+add box declined "Payment declined" "screen" at=1150,560 w=190 color=red fill=red
+link home -> search
+link search -> product
+link product -> cart "add"
+link cart -> signed
+link signed -> checkout "yes"
+link signed -> login "no"
+link login -> checkout out=right in=bottom:20
+link checkout -> confirm "pay"
+link checkout -> declined "declined" out=bottom:55 in=top:35 color=red
+link declined -> checkout "try again" out=top:75 in=bottom:85 color=red dashed
+tip "Screen flow: how the user navigates. A diamond marks where the path splits." color=green
+tip "Count the steps to green: every screen removed from the happy path sells more." color=orange
+tip "Careful: an error screen needs a way out. Here it goes back to checkout." color=red
+say "Screen flow"
+fit
+pause 400
+trace home -> search -> product -> cart -> signed -> checkout -> confirm color=green

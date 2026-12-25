@@ -1,0 +1,24 @@
+view 09-sequence
+clear
+add lifeline u "Customer" at=60,60 h=720
+add lifeline api "API" at=360,60 h=720 color=blue
+add lifeline pg "Payment" at=660,60 h=720 color=gray
+add lifeline db "Database" at=960,60 h=720 color=teal
+fittext
+link u -> api "POST /orders" y=170
+link api -> db "INSERT order" y=230
+link api -> api "check stock" y=290
+link api -> pg "authorize(amount)" y=380
+link pg --> api "approved" y=440 color=green
+link api -> db "UPDATE status=PAID" y=500
+link api --> u "201 Created" y=560 color=green
+add zone alt "alt · card declined" at=330,600 w=680 h=160 color=red fill=red
+link pg --> api "declined" y=660 color=red
+link api --> u "402 Payment Required" y=730 color=red
+tip "Sequence: time runs from top to bottom. Dashed = response." color=green
+tip "The red frame (alt) is the alternative path: it only happens if the card is declined." color=orange
+tip "Careful: the INSERT comes before the charge. If payment fails, the order stays PENDING." color=red
+say "Sequence"
+fit
+pause 400
+trace u -> api -> pg -> api -> u color=blue

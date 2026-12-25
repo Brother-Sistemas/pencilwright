@@ -1,0 +1,17 @@
+view 06-objects
+clear
+add class o4 "ana: Customer" at=80,100 fields="name = Ana;email = ana@example.com" color=blue fill=blue
+add class o1 "o42: Order" at=80,400 fields="id = 42;status = PAID" color=green fill=green
+add class o2 "i1: OrderItem" at=520,280 fields="qty = 2;price = 39.90" color=blue
+add class o3 "i2: OrderItem" at=520,500 fields="qty = 1;price = 120.00" color=blue
+add class o5 "pay9: Wallet" at=80,700 fields="amount = 199.80;email = ana@example.com" color=purple fill=purple
+add note n1 "Snapshot at 10:42, right after the payment cleared" at=600,60 w=220 h=100
+link o4 -- o1 "placed"
+link o1 -- o2
+link o1 -- o3
+link o1 -- o5 "paid with"
+tip "Objects: a snapshot of the instances at one moment, with values instead of types." color=green
+tip "Useful to check a real case: 2 × 39.90 + 120.00 = 199.80, the amount paid." color=orange
+tip "Names follow object: Class. Green marks the order the snapshot is about." color=green
+say "Objects"
+fit

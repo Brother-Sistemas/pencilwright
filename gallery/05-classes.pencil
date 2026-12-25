@@ -1,0 +1,20 @@
+view 05-classes
+clear
+add class customer "Customer" at=80,80 fields="+name: string;+email: string" color=blue fill=blue
+add class order "Order" at=480,80 fields="+id: int;+status: Status;--;+confirm();+cancel()" color=blue fill=blue
+add class item "OrderItem" at=880,80 fields="+qty: int;+price: decimal;--;+subtotal()" color=blue
+add class status "«enum» Status" at=880,420 fields="PENDING;PAID;CANCELED" color=orange fill=orange
+add class payment "«abstract» Payment" at=440,420 fields="+amount: decimal;--;+authorize()" color=purple fill=purple
+add class wallet "Wallet" at=260,740 fields="+token: string" color=purple
+add class card "Card" at=660,740 fields="+brand: string" color=purple
+link customer -- order "1 · 0..*"
+link item -> order "1..*" end=filled-diamond
+link order -- payment "1 · 0..1"
+link order --> status "uses"
+link wallet -> payment end=triangle
+link card -> payment end=triangle
+tip "Filled diamond = composition: the item does not exist without the order." color=green
+tip "Hollow triangle = inheritance: Wallet and Card are kinds of Payment (purple = family)." color=green
+tip "Careful: a class diagram with every getter is noise. Show what explains the model." color=orange
+say "Classes"
+fit

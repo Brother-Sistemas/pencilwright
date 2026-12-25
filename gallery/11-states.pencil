@@ -1,0 +1,25 @@
+view 11-states
+clear
+add circle start "" at=60,236 w=28 h=28 fill=solid
+add box pending "Pending" "awaits payment" at=180,210 color=orange fill=orange
+add box paid "Paid" at=520,210 color=blue fill=blue
+add box shipped "Shipped" at=860,210 color=blue fill=blue
+add box delivered "Delivered" at=1200,210 color=green fill=green
+add box canceled "Canceled" at=520,480 color=red fill=red
+add circle done "end" at=1262,500 w=36 h=36 fill=solid
+link start -> pending
+link pending -> paid "payment approved"
+link pending -> pending "failure / retry" color=orange
+link paid -> shipped "dispatched"
+link shipped -> delivered "received"
+link pending -> canceled "expired (30 min)" color=red
+link paid -> canceled "refund" color=red
+link delivered -> done
+link canceled -> done
+tip "State machine: each box is a state; the arrow is the event that changes it." color=green
+tip "Orange is waiting, blue is moving, green and red are final." color=orange
+tip "Careful: Shipped has no arrow to Canceled. If the product comes back, a Returned state is missing." color=red
+say "State machine"
+fit
+pause 400
+trace start -> pending -> paid -> shipped -> delivered -> done color=green

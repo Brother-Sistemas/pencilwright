@@ -1,0 +1,21 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: script
+    attributes:
+      label: Commands that reproduce it
+      description: The smallest DSL script that shows the problem. Remove anything private.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Version and environment
+      placeholder: pencilwright 2.0.0, Node 22, Windows 11, Chrome, Claude Code
+    validations: { required: true }

@@ -1,0 +1,21 @@
+# Changelog
+
+Notable changes, following [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+First public release. The project was previously an internal tool called Lousa ao Vivo.
+
+### Added
+- `pencilwright mcp`, `pencilwright serve`, `--help` and `--version`.
+- Images, freehand pencil and native mind maps with folding branches.
+- Searchable view tabs that can be reordered, hidden and deleted.
+- Content Security Policy, anti-framing headers and cross-site request blocking.
+
+### Changed
+- Everything is in English: interface, messages, tool descriptions and gallery.
+- Boards are stored in `~/.pencilwright`. A clone that already holds boards keeps using its own folder.
+- The main board is now called `main`. `principal` still resolves to it.
+
+### Compatibility
+- `lousa.mjs`, the `LOUSA_*` variables and the Portuguese DSL aliases still work.

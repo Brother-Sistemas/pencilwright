@@ -1,0 +1,19 @@
+view 13-communication
+clear
+add box c ":Controller" at=80,240 color=blue
+add box s ":OrderService" at=480,240 w=190 color=blue fill=blue
+add box r ":Repository" at=920,90 color=teal fill=teal
+add box p ":Payment" at=920,400 color=purple fill=purple
+add box gw ":Gateway" "external" at=1300,400 color=gray fill=gray
+link c -> s "1: create(order)"
+link s -> s "1.1: validate()"
+link s -> r "1.2: save()"
+link s -> p "1.3: authorize()"
+link p -> gw "1.3.1: charge()"
+tip "Communication: the same messages as the sequence, numbered, without the time axis." color=green
+tip "Nested numbers (1.3.1) show who called whom. Good for spotting coupling." color=orange
+tip "When order matters more than structure, prefer the sequence diagram." color=green
+say "Communication"
+fit
+pause 400
+trace c -> s -> p -> gw color=purple

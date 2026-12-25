@@ -1,0 +1,24 @@
+view 16-use-cases
+clear
+add actor cus "Customer" at=80,270
+add actor adm "Administrator" at=1160,270
+add usecase u1 "Search products" at=420,60 color=blue fill=blue
+add usecase u2 "Place order" at=420,200 color=blue fill=blue
+add usecase u3 "Pay" at=420,340 color=blue fill=blue
+add usecase u4 "Track delivery" at=420,480 color=blue fill=blue
+add usecase u7 "Apply coupon" at=740,200 color=orange fill=orange
+add usecase u5 "Manage catalog" at=740,340 color=purple fill=purple
+add usecase u6 "View reports" at=740,480 color=purple fill=purple
+add zone system "Online Shop" around=u1,u2,u3,u4,u5,u6,u7 pad=40
+link cus -- u1
+link cus -- u2
+link cus -- u4
+link u2 --> u3 "«include»"
+link u7 --> u2 "«extend»" color=orange
+link adm -- u5
+link adm -- u6
+tip "Use cases: what each actor does in the system. Blue is the customer's, purple the administrator's." color=green
+tip "«include» always happens along; «extend» (orange) only sometimes, and points to the base case." color=orange
+tip "Careful: a use case is an actor's goal, not a screen. Clicking a button is not a use case." color=red
+say "Use cases"
+fit

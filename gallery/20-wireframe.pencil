@@ -1,0 +1,27 @@
+view 20-wireframe
+clear
+add zone screen "shop.example/product" at=80,60 w=760 h=580
+add box logo "LOGO" at=110,110 w=120 h=50 fill=hatch
+add box search "search products..." at=260,110 w=400 h=50
+add box cart "Cart (2)" at=690,110 w=120 h=50 color=blue fill=blue
+add box img "image" at=110,200 w=300 h=240 fill=hatch
+add text title "Runner Sneakers" at=440,200 w=360 h=40
+add text price "$ 59.90" at=440,270 w=200 h=36 color=green
+add box qty "Qty: 1" at=440,330 w=120 h=44
+add service buy "Buy now" at=440,400 w=200 h=56 fill=solid color=blue
+add box footer "footer · links · contact" at=110,500 w=700 h=50 color=gray fill=gray
+add note n2 "1. Search always visible at the top" at=920,90 w=210 h=90
+add note n3 "2. Price near the button: one glance to decide" at=920,240 w=210 h=100
+add note n1 "3. A single primary action, in the brand color" at=920,400 w=210 h=90
+link n2 --> search
+link n3 --> price
+link n1 --> buy
+tip "Wireframe: only the structure of the screen. Hatching marks images; notes explain decisions." color=green
+tip "The only solid color is the main action. The eye goes straight to it." color=orange
+tip "Careful: too much color turns a wireframe into a debate about looks too early." color=red
+say "Wireframe"
+fit
+pause 400
+spotlight buy
+pause 1600
+spotlight off

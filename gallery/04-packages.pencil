@@ -1,0 +1,26 @@
+view 04-packages
+clear
+add zone zweb "web" at=80,80 w=300 h=330 color=gray fill=gray
+add box w1 "controllers" at=145,150
+add box w2 "screens" at=145,280
+add zone zapp "application" at=480,80 w=300 h=330 color=blue fill=blue
+add box a1 "use cases" at=545,150
+add box a2 "ports" "interfaces" at=545,280
+add zone zdom "domain" at=880,80 w=300 h=330 color=green fill=green
+add box d1 "entities" at=945,150
+add box d2 "rules" at=945,280
+add zone zinf "infra" at=480,500 w=300 h=200 color=orange fill=orange
+add box i1 "repositories" "Postgres" at=545,570
+link w1 --> a1 "uses"
+link a1 --> d1 "uses"
+link a1 --> d2 "uses"
+link i1 --> a2 "implements" end=triangle
+tip "Packages and layers: every arrow points to the domain. It depends on nobody." color=green
+tip "Infra implements an application port (triangle). That is dependency inversion." color=orange
+tip "Careful: importing infra inside the domain breaks the rule. A linter can block it." color=red
+say "Packages and layers"
+fit
+pause 400
+spotlight zdom
+pause 1600
+spotlight off

@@ -1,0 +1,26 @@
+view 25-pipeline
+clear
+add terminator push "git push" at=60,210 color=gray fill=gray
+add service build "Build" "~2 min" at=270,205 color=blue fill=blue
+add service tests "Tests" "~5 min" at=490,205 color=blue fill=blue
+add service scan "Security" "SAST + deps" at=710,205 color=purple fill=purple
+add diamond ok "Passed?" at=935,200 color=orange fill=orange
+add service stg "Deploy staging" at=1150,205 color=blue fill=blue
+add actor approver "Approval" "by a human" at=1195,410
+add service prod "Deploy production" at=1400,205 color=green fill=green
+add box alert "Alert the chat" "and block the merge" at=925,440 w=190 color=red fill=red
+link push -> build
+link build -> tests
+link tests -> scan
+link scan -> ok
+link ok -> stg "yes"
+link ok -> alert "no" color=red
+link stg -> prod
+link approver --> prod "approves"
+tip "CI/CD pipeline: stages in order; the decision splits off the failure path." color=green
+tip "Fast stages first: a broken build does not wait for 5 minutes of tests." color=orange
+tip "Production only with human approval. Staging is where the real deploy is rehearsed." color=red
+say "CI/CD pipeline"
+fit
+pause 400
+trace push -> build -> tests -> scan -> ok -> stg -> prod color=green

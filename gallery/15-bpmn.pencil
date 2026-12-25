@@ -1,0 +1,31 @@
+view 15-bpmn
+clear
+add zone r1 "Customer" at=60,60 w=1300 h=200 color=gray fill=gray
+add zone r2 "Shop" at=60,280 w=1300 h=200 color=blue fill=blue
+add zone r3 "Carrier" at=60,500 w=1300 h=200 color=orange fill=orange
+add circle start "" at=110,142 w=36 h=36 color=green fill=green
+add box b1 "Place order" at=210,120
+add box b2 "Pick items" at=210,340
+add diamond d1 "All there?" at=440,335 color=orange fill=orange
+add box swap "Choose another item" at=430,120 color=red
+add box b3 "Issue invoice" at=680,340
+add box b4 "Collect" at=680,560
+add box b5 "Deliver" at=920,560
+add box b6 "Receive" at=920,120
+add circle done "" at=1180,142 w=36 h=36 fill=solid
+link start -> b1
+link b1 -> b2
+link b2 -> d1
+link d1 -> b3 "yes"
+link d1 -> swap "no" color=red
+link b3 -> b4
+link b4 -> b5
+link b5 -> b6
+link b6 -> done
+tip "BPMN swimlanes: each lane is a role; an arrow that crosses lanes is a handoff." color=green
+tip "Count the handoffs: each one is a wait and a place where orders get lost." color=orange
+tip "Careful: Choose another item never rejoins the flow. Every path must reach the end." color=red
+say "Business process (BPMN)"
+fit
+pause 400
+trace start -> b1 -> b2 -> d1 -> b3 -> b4 -> b5 -> b6 -> done color=blue

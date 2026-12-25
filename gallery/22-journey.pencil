@@ -1,0 +1,26 @@
+view 22-journey
+clear
+add zone e1 "1. Discover" at=80,60 w=280 h=720 color=blue fill=blue
+add zone e2 "2. Buy" at=380,60 w=280 h=720 color=blue fill=blue
+add zone e3 "3. Pay" at=680,60 w=280 h=720 color=blue fill=blue
+add zone e4 "4. Receive" at=980,60 w=280 h=720 color=blue fill=blue
+add note a1 "Sees an ad and searches for the product" at=130,120 w=180 h=90
+add note a2 "Compares prices and adds to the cart" at=430,120 w=180 h=90
+add note a3 "Picks a wallet and pays" at=730,120 w=180 h=90
+add note a4 "Tracks it and receives it at home" at=1030,120 w=180 h=90
+line mood 220,300 520,260 820,390 1120,240 "mood" color=orange
+add box p2 "Pain: shipping cost only shows at the end" at=430,440 w=180 h=100 color=red fill=red
+add box p3 "Pain: payment expires in 10 minutes" at=730,440 w=180 h=100 color=red fill=red
+add box p4 "Pain: tracking never updates" at=1030,440 w=180 h=100 color=red fill=red
+add box o2 "Show shipping on the product page" at=430,600 w=180 h=100 color=green fill=green
+add box o3 "Allow 30 min and save the cart" at=730,600 w=180 h=100 color=green fill=green
+add box o4 "Notify on every tracking change" at=1030,600 w=180 h=100 color=green fill=green
+tip "Journey: stages in columns, what the person does, the mood curve and the pains." color=green
+tip "Read from top to bottom: action, mood, pain (red) and opportunity (green)." color=orange
+tip "The dip in the curve shows where to invest first: payment." color=red
+say "User journey"
+fit
+pause 400
+spotlight p3 o3
+pause 1600
+spotlight off

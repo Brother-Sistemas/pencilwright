@@ -1,0 +1,28 @@
+view 10-activity
+clear
+add terminator start "Start" at=80,60 color=green fill=green
+add io read "Receive order" at=65,190
+add diamond stock "In stock?" at=85,340 color=orange fill=orange
+add box reserve "Reserve items" at=75,510 color=blue fill=blue
+add box notify "Notify shortage" at=420,345 color=red fill=red
+add diamond paid "Payment ok?" at=85,670 color=orange fill=orange
+add box confirm "Confirm order" at=75,840 color=green fill=green
+add box cancel "Release items" at=420,675 color=red fill=red
+add terminator done "End" at=80,1000 color=gray fill=gray
+link start -> read
+link read -> stock
+link stock -> reserve "yes"
+link stock -> notify "no" color=red
+link reserve -> paid
+link paid -> confirm "yes"
+link paid -> cancel "no" color=red
+link confirm -> done
+link cancel -> done out=bottom in=right:30 color=red
+link notify -> done out=right in=right:70 color=red
+tip "Activity / flowchart: diamond is a decision, pill is start and end, parallelogram is input." color=green
+tip "The left column is the happy path; everything on the right, in red, is a detour." color=orange
+tip "Careful: every way out of a decision needs a label. An unlabeled arrow raises questions." color=red
+say "Activity (flowchart)"
+fit
+pause 400
+trace start -> read -> stock -> reserve -> paid -> confirm -> done color=green

@@ -1,0 +1,23 @@
+view 02-c4-containers
+clear
+add actor customer "Customer" at=60,250
+add service spa "SPA" "React · browser" at=300,240 color=blue fill=blue
+add service api "API" detail=03-components "Node.js · order rules" at=600,240 w=210 color=blue fill=blue
+add db db "Database" "Postgres" at=930,90 color=teal fill=teal
+add queue queue "Queue" "RabbitMQ" at=910,410 color=orange fill=orange
+add service worker "Worker" "sends emails" at=600,500 color=blue fill=blue
+add zone zshop "Online Shop" around=spa,api,db,queue,worker pad=50 color=blue
+add box email "Email Service" "external" at=1260,490 w=190 color=gray fill=gray
+link customer -> spa "HTTPS"
+link spa -> api "JSON / REST"
+link api -> db "SQL"
+link api -> queue "publishes OrderCreated"
+link queue -> worker "consumes"
+link worker -> email "SMTP"
+tip "C4 level 2: opens the system box into the apps and databases that run separately." color=green
+tip "Teal stores data; orange is asynchronous. The arrow names the protocol." color=orange
+tip "The queue keeps email out of the purchase path: if email goes down, orders go on." color=green
+say "C4 · Containers"
+fit
+pause 400
+trace customer -> spa -> api -> queue -> worker -> email color=blue

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pencilwright: your AI agent draws while you talk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free, local whiteboard where Claude Code, Codex and other MCP agents draw software architecture live, in pencil, while you talk. Zero dependencies.">
+<meta name="theme-color" content="#f6bd1b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://brother-sistemas.github.io/pencilwright/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f6bd1b' stroke='%2326282e' stroke-width='1.5' stroke-linejoin='round' d='M4 15 16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pencilwright: your AI agent draws while you talk">
+<meta property="og:description" content="A free, local whiteboard where MCP agents draw software architecture live, in pencil.">
+<meta property="og:url" content="https://brother-sistemas.github.io/pencilwright/">
+<meta property="og:image" content="https://brother-sistemas.github.io/pencilwright/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* An unsharpened pencil: lacquer, graphite, ferrule, eraser, and white paper. */
+  :root { --lacquer:#f6bd1b; --graphite:#26282e; --lead:#565a64; --ferrule:#1d6a4d; --eraser:#f0a39b; --paper:#fff; --rule:#d9dbe0;
+    --draft:Bahnschrift,"DIN Alternate","Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+    --code:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--graphite); font:1.125rem/1.6 var(--draft); }
+  a { color:inherit; text-underline-offset:.2em; }
+  :focus-visible { outline:3px solid var(--ferrule); outline-offset:3px; }
+  .wrap { width:min(1240px,100% - 3rem); margin-inline:auto; }
+  .hero { background:var(--lacquer); padding-bottom:clamp(9rem,22vw,17rem); }
+  .top { display:flex; align-items:center; gap:1.75rem; padding-block:1.25rem; }
+  .top strong { margin-right:auto; font-size:1.2rem; }
+  h1 { margin:clamp(2rem,6vw,4.5rem) 0 0; max-width:17ch; font-size:clamp(2.9rem,8.2vw,6.9rem); line-height:.95; letter-spacing:-.035em; font-weight:700; }
+  .lead { max-width:35rem; margin:1.5rem 0 0; font-size:clamp(1.15rem,1.8vw,1.35rem); line-height:1.5; }
+  .get { display:flex; flex-wrap:wrap; align-items:stretch; margin-top:2rem; max-width:52rem; background:var(--graphite); color:#fff; }
+  .get code { flex:1 1 20rem; padding:1rem 1.2rem; font:.95rem/1.5 var(--code); overflow-wrap:anywhere; }
+  .get button { flex:none; min-width:7rem; border:0; padding:.9rem 1.3rem; background:var(--eraser); color:var(--graphite); font:600 1rem var(--draft); cursor:pointer; }
+  .get button:hover { background:#f7bab4; }
+  .small { margin:.75rem 0 0; font-size:1rem; }
+  .board { margin-top:calc(-1 * clamp(7.5rem,20vw,15rem)); }
+  .board iframe { display:block; width:100%; height:min(720px,78vh); min-height:480px; border:3px solid var(--graphite); background:#fff; }
+  .board p { margin:.8rem 0 0; color:var(--lead); font-size:1rem; }
+  section { margin-top:clamp(5rem,10vw,8.5rem); }
+  h2 { margin:0; max-width:18ch; font-size:clamp(2rem,4.4vw,3.4rem); line-height:1.05; letter-spacing:-.025em; font-weight:700; }
+  .talk { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:2rem clamp(2rem,6vw,5rem); margin-top:2.5rem; align-items:start; }
+  blockquote { margin:0; font-size:clamp(1.3rem,2.2vw,1.7rem); line-height:1.4; }
+  .talk p { color:var(--lead); max-width:32rem; }
+  pre { margin:0; padding:1.4rem 1.5rem; overflow-x:auto; border-left:6px solid var(--lacquer); background:#f5f6f8; font:.93rem/1.75 var(--code); }
+  dl { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); margin:2.5rem 0 0; border-top:2px solid var(--graphite); }
+  dt,dd { margin:0; padding:1.15rem 0; border-bottom:1px solid var(--rule); }
+  dt { font-weight:700; font-size:1.2rem; padding-right:1.5rem; }
+  dd { max-width:none; }
+  dd span { display:block; max-width:42rem; }
+  .local { background:var(--ferrule); color:#fff; padding-block:clamp(4rem,8vw,7rem); }
+  .local .wrap { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:2rem clamp(2rem,6vw,5rem); }
+  .local ul { margin:0; padding:0; list-style:none; }
+  .local li { padding:.85rem 0; border-bottom:1px solid #ffffff40; }
+  .local li:first-child { padding-top:0; }
+  .local p { max-width:26rem; }
+  .steps { margin:2.5rem 0 0; padding:0; list-style:none; display:grid; grid-template-columns:minmax(0,1fr); gap:2rem; max-width:52rem; }
+  .steps p { margin:0 0 .6rem; }
+  footer { margin-top:clamp(5rem,10vw,8.5rem); padding-block:2rem; background:var(--graphite); color:#fff; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:.75rem 2rem; }
+  footer span { margin-right:auto; }
+  @media (max-width:760px) {
+    .talk,.local .wrap,dl { grid-template-columns:minmax(0,1fr); }
+    dt { border:0; padding-bottom:0; } dd { padding-top:.3rem; }
+    .top { gap:1.1rem; } .top strong { font-size:1.05rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="top" aria-label="Main">
+      <strong>Pencilwright</strong>
+      <a href="#install">Install</a>
+      <a href="https://github.com/Brother-Sistemas/pencilwright">GitHub</a>
+    </nav>
+    <h1>Your agent draws while you talk</h1>
+    <p class="lead">Pencilwright is a local whiteboard for AI coding agents. Ask how a system works and watch the architecture get sketched in pencil. Then pick up the pieces and move them.</p>
+    <div class="get">
+      <code id="command">claude mcp add --scope user pencilwright -- npx -y github:Brother-Sistemas/pencilwright mcp</code>
+      <button type="button" id="copy">Copy</button>
+    </div>
+    <p class="small">For Claude Code. <a href="#install">Codex and other agents</a> work too. Free and open source.</p>
+  </div>
+</header>
+<main>
+  <div class="wrap board">
+    <iframe src="demo/index.html" title="Live demo of the Pencilwright board"></iframe>
+    <p>This is the real board, replaying a recorded drawing. Drag a shape, change the theme or open another of the 25 diagrams. Zoom with the buttons on the left.</p>
+  </div>
+
+  <section class="wrap">
+    <h2>You say it, it draws it</h2>
+    <div class="talk">
+      <div>
+        <blockquote>“Show me what happens when a customer pays.”</blockquote>
+        <p>The agent writes a few short lines. Pencilwright routes the arrows around the boxes, finds room for the labels and tells the agent when something overlaps, so it can fix its own drawing.</p>
+        <p>What you move by hand, the agent sees on its next look.</p>
+      </div>
+      <pre><code>add service api "API"
+add queue orders "Orders" right-of=api
+add service worker "Worker" right-of=orders
+link api -> orders "OrderPaid"
+link orders -> worker "consumes"
+trace api -> orders -> worker
+say "The API answers before the email goes out"</code></pre>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Made for explaining, not just diagramming</h2>
+    <dl>
+      <dt>Directs attention</dt><dd><span>A ball travels the arrows, a spotlight dims everything else and the camera moves in on one message of a long sequence.</span></dd>
+      <dt>Goes deeper on click</dt><dd><span>Link a box to the view that explains it. Go from system context to containers to one request, and come back where you were.</span></dd>
+      <dt>Knows the notations</dt><dd><span>C4, UML, ER, sequence, BPMN, event storming, mind maps, Gantt, gitflow, wireframes and more, each with an example to copy.</span></dd>
+      <dt>Keeps up with your hand</dt><dd><span>Drag, rename, sketch freehand, paste screenshots and undo. Each conversation gets its own board.</span></dd>
+      <dt>Suits the room</dt><dd><span>Nine surfaces, from pencil on paper to chalkboard and blueprint. Save any view as PNG.</span></dd>
+    </dl>
+  </section>
+
+  <section class="local">
+    <div class="wrap">
+      <div>
+        <h2>Your architecture stays on your machine</h2>
+        <p>Diagrams describe private systems. Read the <a href="https://github.com/Brother-Sistemas/pencilwright/blob/main/SECURITY.md">security policy</a> for the full threat model, including what it does not cover.</p>
+      </div>
+      <ul>
+        <li>Listens on 127.0.0.1 only. No account, no telemetry, no outbound requests.</li>
+        <li>Refuses requests from other websites, forged hosts and pages that try to frame it.</li>
+        <li>Zero runtime dependencies, so there is little to audit.</li>
+        <li>Your agent still sends what it reads and draws to the model provider you chose.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Install</h2>
+    <ul class="steps">
+      <li><p>Claude Code</p><pre><code>claude mcp add --scope user pencilwright -- npx -y github:Brother-Sistemas/pencilwright mcp</code></pre></li>
+      <li><p>Codex</p><pre><code>codex mcp add pencilwright -- npx -y github:Brother-Sistemas/pencilwright mcp</code></pre></li>
+      <li><p>Any other agent that runs MCP servers over stdio</p><pre><code>{
+  "mcpServers": {
+    "pencilwright": { "command": "npx", "args": ["-y", "github:Brother-Sistemas/pencilwright", "mcp"] }
+  }
+}</code></pre></li>
+    </ul>
+    <p>You need Node 20 or newer. Then ask your agent: “Draw this project's architecture on the board.” The board opens by itself.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Pencilwright, MIT license</span>
+    <a href="https://github.com/Brother-Sistemas/pencilwright">Source</a>
+    <a href="https://github.com/Brother-Sistemas/pencilwright/blob/main/CONTRIBUTING.md">Contribute</a>
+    <a href="https://github.com/Brother-Sistemas/pencilwright/security/advisories/new">Report a vulnerability</a>
+  </div>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+view 23-gantt
+clear
+line k0 260,80 260,560 color=gray
+line k1 510,80 510,560 dashed color=gray
+line k2 760,80 760,560 dashed color=gray
+line k3 1010,80 1010,560 dashed color=gray
+line k4 1260,80 1260,560 dashed color=gray
+line today 700,80 700,580 "today" color=red
+add text m1 "Jan" at=345,40 w=80 h=30
+add text m2 "Feb" at=595,40 w=80 h=30
+add text m3 "Mar" at=845,40 w=80 h=30
+add text m4 "Apr" at=1095,40 w=80 h=30
+add box t1 "Discovery · done" at=270,110 w=230 h=50 fill=solid color=gray
+add box t2 "Design" at=420,190 w=300 h=50 fill=solid color=purple
+add box t3 "Back-end" "critical path" at=640,270 w=420 h=56 fill=solid color=red
+add box t4 "Front-end" at=770,350 w=380 h=50 fill=solid color=teal
+add box t5 "Tests" "critical path" at=1020,430 w=200 h=56 fill=solid color=red
+add diamond milestone "" at=1240,510 w=50 h=50 fill=solid color=red
+add text launch "Launch" at=1320,515 w=150 h=40
+link t1 -> t2 route=elbow
+link t2 -> t3 route=elbow
+link t3 -> t5 route=elbow color=red
+tip "Gantt: width = duration. Arrows are dependencies; the diamond is a milestone." color=green
+tip "Red is the critical path: any delay there pushes the launch." color=red
+tip "The today line shows what should be finished by now: Design is past its deadline." color=orange
+say "Gantt / roadmap"
+fit
+pause 400
+trace t1 -> t2 -> t3 -> t5 color=red

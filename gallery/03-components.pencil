@@ -1,0 +1,24 @@
+view 03-components
+clear
+add box ctrl "OrderController" "receives HTTP" at=100,240 w=210 color=blue
+add box svc "OrderService" detail=09-sequence "order rules" at=480,240 w=210 color=blue fill=blue
+add box repo "OrderRepository" "saves and reads orders" at=840,100 w=210 color=blue
+add box payc "PaymentClient" "talks to the gateway" at=840,380 w=210 color=blue
+add zone zapi "API · Node.js" around=ctrl,svc,repo,payc pad=50 color=blue
+add db db "Database" "Postgres" at=1210,85 color=teal fill=teal
+add box gw "Gateway" "external" at=1200,380 color=gray fill=gray
+link ctrl -> svc "create(order)"
+link svc -> repo "save"
+link svc -> payc "authorize"
+link repo -> db "SQL"
+link payc -> gw "HTTPS" color=gray
+tip "Components (C4 level 3): the modules inside a container and who depends on whom." color=green
+tip "The rules live in the Service, filled in. Controller and clients only translate input and output." color=orange
+tip "Careful: if the Controller calls the Repository directly, the rules leaked to the edge." color=red
+say "Components"
+fit
+pause 400
+spotlight svc
+pause 1600
+spotlight off
+trace ctrl -> svc -> payc -> gw color=blue
