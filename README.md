@@ -13,7 +13,7 @@ You pick up the pieces and move them.
 
 [Install](#install) · [Drawing language](#drawing-language) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-<img src="docs/assets/demo.gif" alt="Pencilwright drawing a C4 container diagram stroke by stroke, then a ball traveling along the arrows" width="860">
+<img src="docs/assets/demo.gif" alt="Pencilwright drawing an AI support bot, a passkey login, a mind map of a mission to Mars and a pizza delivery, each in a different theme" width="860">
 
 </div>
 
