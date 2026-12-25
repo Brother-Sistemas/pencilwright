@@ -2,7 +2,7 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'public/**', 'gallery/**', 'board.mjs', 'layout.mjs']
+    paths: ['site/**', 'public/**', 'gallery/**', 'board.mjs', 'layout.mjs', 'docs/assets/*.svg']
   workflow_dispatch:
 permissions:
   contents: read

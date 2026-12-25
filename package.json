@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "description": "A live pencil whiteboard where AI agents draw software architecture while you talk, over MCP",
   "keywords": ["mcp", "mcp-server", "whiteboard", "diagrams", "architecture", "c4-model", "uml", "claude", "codex", "diagram-as-code"],
-  "homepage": "https://github.com/Brother-Sistemas/pencilwright#readme",
+  "homepage": "https://brother-sistemas.github.io/pencilwright/",
   "bugs": "https://github.com/Brother-Sistemas/pencilwright/issues",
   "repository": { "type": "git", "url": "git+https://github.com/Brother-Sistemas/pencilwright.git" },
   "license": "MIT",
