@@ -36,8 +36,23 @@ Tests use free ports and temporary folders. They never touch your boards.
 - **New gallery examples must report no conflicts.** `node gallery/load.mjs your-file` tells you.
 - **Changing the DSL?** Update the README and the description in `mcp.mjs`. Agents only know what it says.
 - **Changing an endpoint?** Read [SECURITY.md](SECURITY.md) first and keep its promises true.
+- **Users will notice it?** Add a line under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md), saying what changed for them.
 
 For anything large, open an issue first so we can agree on the direction.
+
+## Releasing
+
+For maintainers. Changes pile up under `[Unreleased]` on `main`; a release ships whenever something useful is ready.
+Versions follow [Semantic Versioning](https://semver.org/): a fix is a patch (2.0.**1**), something new that breaks
+nobody is a minor (2.**1**.0), anything that breaks existing boards, scripts or the DSL is a major (**3**.0.0).
+
+1. In `CHANGELOG.md`, rename `[Unreleased]` to `[x.y.z] - YYYY-MM-DD` and start a new empty `[Unreleased]` above it.
+2. Put the same version in `package.json`, both `version` fields of `server.json` and `serverInfo` in `mcp.mjs`.
+   `node --test` fails until all of them, and the changelog, agree.
+3. Open a pull request with only that, and merge it once CI is green.
+4. Create a GitHub release with the tag `vx.y.z` on that commit, pasting the changelog section as its notes.
+   Publishing it runs [release.yml](.github/workflows/release.yml), which tests again, publishes to npm and lists
+   the version in the MCP registry.
 
 Security problems go through [SECURITY.md](SECURITY.md), not through issues.
 By contributing you agree that your work is released under the [MIT license](LICENSE), and to follow the
