@@ -2,7 +2,7 @@
 
 Notable changes, following [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
-## [2.0.1] - Unreleased
+## [2.0.1] - 2026-12-26
 
 ### Added
 - Listing data for the official MCP registry.
