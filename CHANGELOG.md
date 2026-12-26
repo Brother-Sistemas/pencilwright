@@ -2,6 +2,11 @@
 
 Notable changes, following [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Coming back to a view tab keeps the zoom and position it was left at, whether you click the tab or the agent switches to it. If something was drawn there out of sight in the meantime, the board fits everything instead.
+
 ## [2.0.1] - 2026-12-26
 
 ### Added

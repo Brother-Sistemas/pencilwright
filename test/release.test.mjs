@@ -14,3 +14,9 @@ test('the registry listing, the package and the MCP server agree', () => {
   assert.ok(server.description.length <= 100);
   assert.ok(read('mcp.mjs').includes(`name: 'pencilwright', version: '${pkg.version}'`));
 });
+
+test('the changelog has notes for the package version and a place for the next one', () => {
+  const { version } = JSON.parse(read('package.json')), log = read('CHANGELOG.md');
+  assert.match(log, /^## \[Unreleased\]$/m);
+  assert.match(log, new RegExp(`^## \\[${version.replaceAll('.', '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}$`, 'm'));
+});
