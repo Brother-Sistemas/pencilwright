@@ -851,6 +851,7 @@ function exec(op, now, sp) {
     case 'scene': {
       const restore = details.transition(op, activeView, cam, selected);
       const immediate = op.instant || !!op.via || !!restore;
+      if (activeView != null) cams.set(activeView, { cam: { ...(camTw ? camTw.to : cam) }, ids: new Set([...S.nodes.values()].filter(n => !n._dying).map(n => n.id)) });
       if (op.view != null) activeView = op.view;
       drag = pan = selected = camTw = sizing = dropOn = ink = chain = null; closeEditor();
       cv.className = '';
@@ -866,7 +867,10 @@ function exec(op, now, sp) {
       if (restore) {
         cam = restore.cam;
         if (S.nodes.has(restore.selected)) selected = restore.selected;
-      } else if (op.instant || op.switched) fit(false);
+      } else if (op.instant || op.switched) {
+        const saved = cams.get(activeView);
+        if (saved && keepsCamera(saved)) cam = { ...saved.cam }; else fit(false);
+      }
       return immediate ? 0 : 450;
     }
     case 'add': {
@@ -968,6 +972,19 @@ function bounds(list) {
     }
   }
   return b;
+}
+// Where the camera was left in each view and which shapes it had, so coming back to a tab
+// (by a click or by the agent) keeps its zoom and position. Lives as long as the page.
+// Falls back to fitting when a shape drawn while away is out of sight, or nothing shows anymore.
+const cams = new Map();
+function keepsCamera({ cam: c, ids }) {
+  const x1 = c.x + W / c.z, y1 = c.y + H / c.z;
+  const live = [...S.nodes.values()].filter(n => !n._dying && !n.folded);
+  const box = n => bounds([n]);
+  const inside = b => b.x0 >= c.x && b.x1 <= x1 && b.y0 >= c.y && b.y1 <= y1;
+  const touches = b => b.x1 > c.x && b.x0 < x1 && b.y1 > c.y && b.y0 < y1;
+  if (live.some(n => !ids.has(n.id) && !inside(box(n)))) return false;
+  return live.some(n => touches(box(n)));
 }
 function fit(animate) { fitTo([...S.nodes.values()].filter(n => !n._dying && !n.folded), animate); }
 function fitTo(list, animate, maxZ = 1.3, pad = 0) {
